@@ -85,14 +85,16 @@ jobs:
     
     - uses: msys2/setup-msys2@v2
       with:
+        msystem: UCRT64
         update: true
-        install: mingw-w64-x86_64-binutils mingw-w64-x86_64-gcc mingw-w64-x86_64-headers-git mingw-w64-x86_64-gcc-libs mingw-w64-x86_64-libwinpthread-git mingw-w64-x86_64-lapack mingw-w64-x86_64-openblas mingw-w64-x86_64-libxml2 mingw-w64-x86_64-bzip2 mingw-w64-x86_64-python mingw-w64-x86_64-python-zstandard mingw-w64-x86_64-python-cffi make bison flex mingw-w64-x86_64-ca-certificates
+        install: mingw-w64-ucrt-x86_64-binutils mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-headers-git mingw-w64-ucrt-x86_64-gcc-libs mingw-w64-ucrt-x86_64-libwinpthread-git mingw-w64-ucrt-x86_64-lapack mingw-w64-ucrt-x86_64-openblas mingw-w64-ucrt-x86_64-libxml2 mingw-w64-ucrt-x86_64-bzip2 mingw-w64-ucrt-x86_64-python mingw-w64-ucrt-x86_64-python-zstandard mingw-w64-ucrt-x86_64-python-cffi make bison flex mingw-w64-ucrt-x86_64-ca-certificates
 
     - name: Build ${{ matrix.projects.name }} project
       run: |
         make ${{ matrix.projects.project }}
         make clean
-        python beta/setup_windows_dep.py
+        # ship the runtime DLLs that cannot be linked statically, taken from the UCRT64 toolchain that builds the binary
+        cp $MINGW_PREFIX/bin/libgcc_s_seh-1.dll $MINGW_PREFIX/bin/libgomp-1.dll $MINGW_PREFIX/bin/libwinpthread-1.dll .
         ${{ matrix.projects.extra_run }}
         make static
         
