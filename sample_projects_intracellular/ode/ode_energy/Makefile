@@ -86,8 +86,10 @@ all: libRoadrunner main.cpp $(ALL_OBJECTS)
 	@echo
 	@echo created $(PROGRAM_NAME)
 	@echo
-	@echo 'remember on Mac: export DYLD_LIBRARY_PATH=$$DYLD_LIBRARY_PATH:./addons/libRoadrunner/roadrunner/lib'
-	@echo 'remember on Linux: export LD_LIBRARY_PATH=$$LD_LIBRARY_PATH:./addons/libRoadrunner/roadrunner/lib'
+	@echo 'Remember to make the shared library accessible by running the "export" command'
+	@echo 'on Mac: export DYLD_LIBRARY_PATH=$$DYLD_LIBRARY_PATH:./addons/libRoadrunner/roadrunner/lib'
+	@echo 'on Linux: export LD_LIBRARY_PATH=$$LD_LIBRARY_PATH:./addons/libRoadrunner/roadrunner/lib'
+	@echo 'on Windows/MSYS2/UCRT64: export PATH=$$PATH:./addons/libRoadrunner/roadrunner/bin'
 	@echo 'You can safely delete the downloaded .zip file in addons/libRoadrunner'
 	@echo
 
