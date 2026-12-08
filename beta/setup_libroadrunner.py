@@ -26,6 +26,14 @@ def reminder_dynamic_link_path_linux():
     print("\n*      To make this permanent, add this line to the bottom of the respective shell startup file, e.g., .bashrc, .bash_profile, or .zshenv in your home directory.")
     print("\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n")
 
+def reminder_dynamic_link_path_win():
+    print("\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n")
+    print("*    NOTE: if you have not yet done this, you need to specify where the shared libs can be found, e.g., via bash shell:")
+    print('export PATH=$PATH:./addons/libRoadrunner/roadrunner/bin')
+
+    print("\n*      Do a web search on how to edit the PATH environment variable on Windows to make this permanent.")
+    print("\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n")
+
 os_type = platform.system()  # can test that it downloads correct OS .zip by overriding this value
 
 # New: July 2023 - trying to be smarter about deciding whether to (re)download libRR
@@ -38,6 +46,8 @@ if os.path.exists(os.path.join(os.path.dirname(os.path.dirname(__file__)), "addo
         reminder_dynamic_link_path_macos()
     elif os_type.lower().startswith("linux"):
         reminder_dynamic_link_path_linux()
+    elif os_type.lower().startswith("win"):
+        reminder_dynamic_link_path_win()
 
 else:
     print('\nThis model requires the libRoadrunner libraries which will now be downloaded.')
