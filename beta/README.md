@@ -57,8 +57,8 @@ from the PhysiCell root directory. See a script's header for usage.
 
 | Script | Summary |
 |---|---|
-| `test_build_samples.sh` | Step 1: builds each sample project into a folder in `user_projects/`. |
-| `test_run_samples.py` | Step 2: compiles and runs each project built by `test_build_samples.sh`, with a short `max_time`. |
+| `test_build_samples.py` | Step 1: builds each sample project into a folder in `user_projects/`. |
+| `test_run_samples.py` | Step 2: compiles and runs each project built by `test_build_samples.py`, with a short `max_time`. |
 | `test_run_sample.py` | Runs one sample executable after making its .xml deterministic (fixed cycle and death durations, one thread). |
 | `test_plot_svgs_montage.py` | Makes an ImageMagick montage of each sample project's final .svg. |
 | `test_diff_svg.py` | Diffs the matching snapshot .svg files in two output directories. |
